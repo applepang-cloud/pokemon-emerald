@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import '../engine/battle.dart';
 import '../engine/game_state.dart';
@@ -22,34 +23,59 @@ class _BattleScreenState extends State<BattleScreen> with SingleTickerProviderSt
   List<String> visibleLog = [];
   int logIndex = 0;
   bool animating = false;
+  Timer? _logTimer;
+
+  // Auto-advance delay between battle messages (원작 메시지 텀)
+  static const _msgDelay = Duration(milliseconds: 900);
 
   BattleState get b => widget.battle;
 
   @override
   void initState() {
     super.initState();
-    _showLog();
+    // 인트로 메시지부터 순차 표시
+    _advanceLog();
   }
 
-  void _showLog() {
+  @override
+  void dispose() {
+    _logTimer?.cancel();
+    super.dispose();
+  }
+
+  /// 배틀 로그를 한 줄씩 표시한다. 모든 메시지를 다 보여주면
+  /// 결과에 따라 명령 메뉴로 복귀하거나 전투를 종료한다.
+  /// (★ 모든 상태 변화는 반드시 setState 안에서 — 예전엔 종료 분기에서
+  ///  setState를 안 해 메뉴가 안 떠 화면이 멈췄음)
+  void _advanceLog() {
+    _logTimer?.cancel();
     final msgs = b.log.messages;
     if (logIndex < msgs.length) {
       setState(() {
-        visibleLog = msgs.sublist(0, logIndex + 1);
         logIndex++;
+        visibleLog = msgs.sublist(0, logIndex);
+        animating = true;
       });
-      Future.delayed(const Duration(milliseconds: 800), () {
-        if (mounted) _showLog();
+      _logTimer = Timer(_msgDelay, () {
+        if (mounted) _advanceLog();
       });
-      animating = true;
     } else {
-      animating = false;
+      setState(() {
+        animating = false;
+        if (b.result == BattleResult.ongoing) menu = BattleMenu.main;
+      });
       if (b.result != BattleResult.ongoing) {
-        Future.delayed(const Duration(milliseconds: 600), () {
+        Future.delayed(const Duration(milliseconds: 700), () {
           if (mounted) widget.onEnd(b.result);
         });
       }
     }
+  }
+
+  /// 메시지 박스를 탭하면 다음 줄로 즉시 넘어간다 (원작 A버튼 느낌).
+  void _skipMessage() {
+    if (!animating) return;
+    _advanceLog();
   }
 
   void _doAction(void Function() action) {
@@ -57,8 +83,7 @@ class _BattleScreenState extends State<BattleScreen> with SingleTickerProviderSt
     final oldLen = b.log.messages.length;
     action();
     logIndex = oldLen;
-    _showLog();
-    setState(() => menu = BattleMenu.log);
+    _advanceLog();
   }
 
   void _useMove(int idx) => _doAction(() => b.executeTurn(playerMoveIdx: idx));
@@ -75,7 +100,6 @@ class _BattleScreenState extends State<BattleScreen> with SingleTickerProviderSt
   }
   void _switchMon(int idx) {
     _doAction(() => b.switchPokemon(idx));
-    setState(() => menu = BattleMenu.log);
   }
 
   @override
@@ -141,7 +165,7 @@ class _BattleScreenState extends State<BattleScreen> with SingleTickerProviderSt
 
   Widget _buildBottomPanel() {
     if (animating || b.result != BattleResult.ongoing) {
-      return _buildLogView();
+      return _buildMessageBox();
     }
     switch (menu) {
       case BattleMenu.main: return _buildMainMenu();
@@ -152,40 +176,60 @@ class _BattleScreenState extends State<BattleScreen> with SingleTickerProviderSt
     }
   }
 
-  Widget _buildLogView() {
-    return Container(
-      padding: const EdgeInsets.all(12),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        const Text('배틀 로그', style: TextStyle(fontSize: 12, color: Colors.white38)),
-        const SizedBox(height: 4),
-        Expanded(child: ListView(reverse: true, children: [
-          for (final msg in visibleLog.reversed) Padding(
-            padding: const EdgeInsets.only(bottom: 4),
-            child: Text(msg, style: const TextStyle(fontSize: 13, height: 1.3)),
+  /// 원작 하단 메시지 박스. 애니메이션 중에는 탭으로 다음 줄로 넘어간다.
+  Widget _buildMessageBox() {
+    final msg = visibleLog.isNotEmpty ? visibleLog.last : '';
+    return GestureDetector(
+      onTap: _skipMessage,
+      behavior: HitTestBehavior.opaque,
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            color: const Color(0xFF20203a),
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(color: const Color(0xFF4a4a6a), width: 2),
           ),
-        ])),
-      ]),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Expanded(child: SingleChildScrollView(
+              child: Text(msg, style: const TextStyle(fontSize: 15, height: 1.5)),
+            )),
+            if (animating)
+              const Align(alignment: Alignment.centerRight,
+                child: Text('▼ 탭하여 넘기기', style: TextStyle(fontSize: 10, color: Colors.white38))),
+          ]),
+        ),
+      ),
     );
   }
 
   Widget _buildMainMenu() {
+    final prompt = '${b.playerMon.nickname}(은)는 무엇을 할까?';
     return Padding(
       padding: const EdgeInsets.all(12),
-      child: Column(children: [
-        // latest log message
-        if (visibleLog.isNotEmpty) Container(
-          width: double.infinity,
-          padding: const EdgeInsets.all(10),
-          margin: const EdgeInsets.only(bottom: 12),
-          decoration: BoxDecoration(color: const Color(0xFF2a2a4a), borderRadius: BorderRadius.circular(8)),
-          child: Text(visibleLog.last, style: const TextStyle(fontSize: 13)),
-        ),
-        Expanded(child: GridView.count(
-          crossAxisCount: 2, mainAxisSpacing: 8, crossAxisSpacing: 8, childAspectRatio: 2.8,
+      child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        // 좌측: 메시지/안내 박스 (원작 좌측 텍스트 영역)
+        Expanded(flex: 3, child: Container(
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: const Color(0xFF20203a),
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(color: const Color(0xFF4a4a6a), width: 2),
+          ),
+          alignment: Alignment.centerLeft,
+          child: Text(prompt, style: const TextStyle(fontSize: 14, height: 1.4)),
+        )),
+        const SizedBox(width: 8),
+        // 우측: 커맨드 2x2 (싸우다/가방/포켓몬/도망)
+        Expanded(flex: 2, child: GridView.count(
+          crossAxisCount: 2, mainAxisSpacing: 8, crossAxisSpacing: 8, childAspectRatio: 1.9,
+          physics: const NeverScrollableScrollPhysics(),
           children: [
-            _menuBtn('⚔️ 싸우기', const Color(0xFFef4444), () => setState(() => menu = BattleMenu.fight)),
+            _menuBtn('⚔️ 싸우다', const Color(0xFFef4444), () => setState(() => menu = BattleMenu.fight)),
             _menuBtn('🎒 가방', const Color(0xFF3b82f6), () => setState(() => menu = BattleMenu.bag)),
-            _menuBtn('🔄 교체', const Color(0xFF4ade80), () => setState(() => menu = BattleMenu.party)),
+            _menuBtn('🔄 포켓몬', const Color(0xFF4ade80), () => setState(() => menu = BattleMenu.party)),
             _menuBtn('🏃 도망', const Color(0xFFfbbf24), _tryRun),
           ],
         )),
