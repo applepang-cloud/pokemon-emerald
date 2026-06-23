@@ -1,0 +1,205 @@
+import 'types.dart';
+
+class SpeciesData {
+  final int id;
+  final String name;
+  final int hp, atk, def, spAtk, spDef, spd;
+  final PType type1;
+  final PType? type2;
+  final int catchRate, expYield;
+  final List<LearnMove> learnset;
+  final List<Evolution> evolutions;
+  final String emoji;
+
+  const SpeciesData({
+    required this.id, required this.name,
+    required this.hp, required this.atk, required this.def,
+    required this.spAtk, required this.spDef, required this.spd,
+    required this.type1, this.type2,
+    required this.catchRate, required this.expYield,
+    this.learnset = const [], this.evolutions = const [],
+    this.emoji = '?',
+  });
+
+  int get bst => hp + atk + def + spAtk + spDef + spd;
+}
+
+class LearnMove {
+  final int level;
+  final String moveId;
+  const LearnMove(this.level, this.moveId);
+}
+
+class Evolution {
+  final int level;
+  final String toSpecies;
+  const Evolution(this.level, this.toSpecies);
+}
+
+final Map<String, SpeciesData> pokedex = {
+  // --- Gen 3 Starters ---
+  'TREECKO': const SpeciesData(id:252, name:'나무지기', hp:40, atk:45, def:35, spAtk:65, spDef:55, spd:70, type1:PType.grass, catchRate:45, expYield:65, emoji:'🦎',
+    learnset:[LearnMove(1,'POUND'),LearnMove(1,'LEER'),LearnMove(6,'ABSORB'),LearnMove(11,'QUICK_ATTACK'),LearnMove(16,'PURSUIT'),LearnMove(21,'SCREECH'),LearnMove(26,'MEGA_DRAIN'),LearnMove(31,'AGILITY'),LearnMove(36,'SLAM'),LearnMove(41,'DETECT'),LearnMove(46,'GIGA_DRAIN')],
+    evolutions:[Evolution(16,'GROVYLE')]),
+  'GROVYLE': const SpeciesData(id:253, name:'나무돌이', hp:50, atk:65, def:45, spAtk:85, spDef:65, spd:95, type1:PType.grass, catchRate:45, expYield:141, emoji:'🌿',
+    learnset:[LearnMove(1,'POUND'),LearnMove(1,'LEER'),LearnMove(6,'ABSORB'),LearnMove(11,'QUICK_ATTACK'),LearnMove(16,'FURY_CUTTER'),LearnMove(17,'PURSUIT'),LearnMove(23,'SCREECH'),LearnMove(29,'LEAF_BLADE'),LearnMove(35,'AGILITY'),LearnMove(41,'SLAM'),LearnMove(47,'DETECT')],
+    evolutions:[Evolution(36,'SCEPTILE')]),
+  'SCEPTILE': const SpeciesData(id:254, name:'나무킹', hp:70, atk:85, def:65, spAtk:105, spDef:85, spd:120, type1:PType.grass, catchRate:45, expYield:208, emoji:'🌲',
+    learnset:[LearnMove(1,'POUND'),LearnMove(1,'LEER'),LearnMove(6,'ABSORB'),LearnMove(11,'QUICK_ATTACK'),LearnMove(16,'FURY_CUTTER'),LearnMove(17,'PURSUIT'),LearnMove(23,'SCREECH'),LearnMove(29,'LEAF_BLADE'),LearnMove(35,'AGILITY'),LearnMove(41,'SLAM'),LearnMove(47,'DETECT')]),
+  'TORCHIC': const SpeciesData(id:255, name:'아차모', hp:45, atk:60, def:40, spAtk:70, spDef:50, spd:45, type1:PType.fire, catchRate:45, expYield:65, emoji:'🐤',
+    learnset:[LearnMove(1,'SCRATCH'),LearnMove(1,'GROWL'),LearnMove(7,'FOCUS_ENERGY'),LearnMove(10,'EMBER'),LearnMove(16,'PECK'),LearnMove(19,'SAND_ATTACK'),LearnMove(25,'FIRE_SPIN'),LearnMove(28,'QUICK_ATTACK'),LearnMove(34,'SLASH'),LearnMove(37,'MIRROR_MOVE'),LearnMove(43,'FLAMETHROWER')],
+    evolutions:[Evolution(16,'COMBUSKEN')]),
+  'COMBUSKEN': const SpeciesData(id:256, name:'영치코', hp:60, atk:85, def:60, spAtk:85, spDef:60, spd:55, type1:PType.fire, type2:PType.fighting, catchRate:45, expYield:142, emoji:'🐓',
+    learnset:[LearnMove(1,'SCRATCH'),LearnMove(1,'GROWL'),LearnMove(7,'FOCUS_ENERGY'),LearnMove(10,'EMBER'),LearnMove(16,'DOUBLE_KICK'),LearnMove(17,'PECK'),LearnMove(21,'SAND_ATTACK'),LearnMove(28,'BULK_UP'),LearnMove(32,'QUICK_ATTACK'),LearnMove(39,'SLASH'),LearnMove(43,'MIRROR_MOVE'),LearnMove(50,'SKY_UPPERCUT')],
+    evolutions:[Evolution(36,'BLAZIKEN')]),
+  'BLAZIKEN': const SpeciesData(id:257, name:'번치코', hp:80, atk:120, def:70, spAtk:110, spDef:70, spd:80, type1:PType.fire, type2:PType.fighting, catchRate:45, expYield:209, emoji:'🔥',
+    learnset:[LearnMove(1,'FIRE_PUNCH'),LearnMove(1,'SCRATCH'),LearnMove(1,'GROWL'),LearnMove(7,'FOCUS_ENERGY'),LearnMove(10,'EMBER'),LearnMove(16,'DOUBLE_KICK'),LearnMove(17,'PECK'),LearnMove(21,'SAND_ATTACK'),LearnMove(28,'BULK_UP'),LearnMove(32,'QUICK_ATTACK'),LearnMove(36,'BLAZE_KICK'),LearnMove(42,'SLASH'),LearnMove(49,'MIRROR_MOVE'),LearnMove(59,'SKY_UPPERCUT')]),
+  'MUDKIP': const SpeciesData(id:258, name:'물짱이', hp:50, atk:70, def:50, spAtk:50, spDef:50, spd:40, type1:PType.water, catchRate:45, expYield:65, emoji:'🐟',
+    learnset:[LearnMove(1,'TACKLE'),LearnMove(1,'GROWL'),LearnMove(6,'MUD_SLAP'),LearnMove(10,'WATER_GUN'),LearnMove(15,'BIDE'),LearnMove(19,'FORESIGHT'),LearnMove(24,'MUD_SPORT'),LearnMove(28,'TAKE_DOWN'),LearnMove(33,'WHIRLPOOL'),LearnMove(37,'PROTECT'),LearnMove(42,'HYDRO_PUMP'),LearnMove(46,'ENDEAVOR')],
+    evolutions:[Evolution(16,'MARSHTOMP')]),
+  'MARSHTOMP': const SpeciesData(id:259, name:'늪짱이', hp:70, atk:85, def:70, spAtk:60, spDef:70, spd:50, type1:PType.water, type2:PType.ground, catchRate:45, expYield:143, emoji:'🐸',
+    learnset:[LearnMove(1,'TACKLE'),LearnMove(1,'GROWL'),LearnMove(6,'MUD_SLAP'),LearnMove(10,'WATER_GUN'),LearnMove(15,'BIDE'),LearnMove(16,'MUD_SHOT'),LearnMove(20,'FORESIGHT'),LearnMove(25,'MUD_SPORT'),LearnMove(31,'TAKE_DOWN'),LearnMove(37,'MUDDY_WATER'),LearnMove(42,'PROTECT'),LearnMove(46,'EARTHQUAKE'),LearnMove(53,'ENDEAVOR')],
+    evolutions:[Evolution(36,'SWAMPERT')]),
+  'SWAMPERT': const SpeciesData(id:260, name:'대짱이', hp:100, atk:110, def:90, spAtk:85, spDef:90, spd:60, type1:PType.water, type2:PType.ground, catchRate:45, expYield:210, emoji:'💧',
+    learnset:[LearnMove(1,'TACKLE'),LearnMove(1,'GROWL'),LearnMove(6,'MUD_SLAP'),LearnMove(10,'WATER_GUN'),LearnMove(15,'BIDE'),LearnMove(16,'MUD_SHOT'),LearnMove(20,'FORESIGHT'),LearnMove(25,'MUD_SPORT'),LearnMove(31,'TAKE_DOWN'),LearnMove(39,'MUDDY_WATER'),LearnMove(46,'PROTECT'),LearnMove(52,'EARTHQUAKE'),LearnMove(61,'ENDEAVOR')]),
+
+  // --- Common Route Pokemon ---
+  'ZIGZAGOON': const SpeciesData(id:263, name:'지그제구리', hp:38, atk:30, def:41, spAtk:30, spDef:41, spd:60, type1:PType.normal, catchRate:255, expYield:60, emoji:'🦝',
+    learnset:[LearnMove(1,'TACKLE'),LearnMove(1,'GROWL'),LearnMove(5,'TAIL_WHIP'),LearnMove(9,'HEADBUTT'),LearnMove(13,'SAND_ATTACK'),LearnMove(17,'ODOR_SLEUTH'),LearnMove(21,'MUD_SPORT'),LearnMove(25,'PIN_MISSILE'),LearnMove(29,'COVET'),LearnMove(33,'FLAIL'),LearnMove(37,'REST'),LearnMove(41,'BELLY_DRUM')],
+    evolutions:[Evolution(20,'LINOONE')]),
+  'LINOONE': const SpeciesData(id:264, name:'직구리', hp:78, atk:70, def:61, spAtk:50, spDef:61, spd:100, type1:PType.normal, catchRate:90, expYield:128, emoji:'🦡',
+    learnset:[LearnMove(1,'TACKLE'),LearnMove(1,'GROWL'),LearnMove(5,'TAIL_WHIP'),LearnMove(9,'HEADBUTT'),LearnMove(13,'SAND_ATTACK'),LearnMove(17,'ODOR_SLEUTH'),LearnMove(23,'MUD_SPORT'),LearnMove(29,'FURY_SWIPES'),LearnMove(35,'COVET'),LearnMove(41,'SLASH'),LearnMove(47,'REST'),LearnMove(53,'BELLY_DRUM')]),
+  'WURMPLE': const SpeciesData(id:265, name:'개무소', hp:45, atk:45, def:35, spAtk:20, spDef:30, spd:20, type1:PType.bug, catchRate:255, expYield:54, emoji:'🐛',
+    learnset:[LearnMove(1,'TACKLE'),LearnMove(1,'STRING_SHOT'),LearnMove(5,'POISON_STING')],
+    evolutions:[Evolution(7,'SILCOON')]),
+  'SILCOON': const SpeciesData(id:266, name:'실쿤', hp:50, atk:35, def:55, spAtk:25, spDef:25, spd:15, type1:PType.bug, catchRate:120, expYield:72, emoji:'🥚',
+    learnset:[LearnMove(1,'HARDEN')],
+    evolutions:[Evolution(10,'BEAUTIFLY')]),
+  'BEAUTIFLY': const SpeciesData(id:267, name:'뷰티플라이', hp:60, atk:70, def:50, spAtk:100, spDef:50, spd:65, type1:PType.bug, type2:PType.flying, catchRate:45, expYield:161, emoji:'🦋',
+    learnset:[LearnMove(1,'ABSORB'),LearnMove(10,'GUST'),LearnMove(13,'STUN_SPORE'),LearnMove(17,'MORNING_SUN'),LearnMove(20,'MEGA_DRAIN'),LearnMove(24,'WHIRLWIND'),LearnMove(27,'ATTRACT'),LearnMove(31,'SILVER_WIND'),LearnMove(34,'GIGA_DRAIN')]),
+  'POOCHYENA': const SpeciesData(id:261, name:'포챠나', hp:35, atk:55, def:35, spAtk:30, spDef:30, spd:35, type1:PType.dark, catchRate:255, expYield:55, emoji:'🐺',
+    learnset:[LearnMove(1,'TACKLE'),LearnMove(5,'HOWL'),LearnMove(9,'SAND_ATTACK'),LearnMove(13,'BITE'),LearnMove(17,'ODOR_SLEUTH'),LearnMove(21,'ROAR'),LearnMove(25,'SWAGGER'),LearnMove(29,'SCARY_FACE'),LearnMove(33,'TAKE_DOWN'),LearnMove(37,'TAUNT'),LearnMove(41,'CRUNCH')],
+    evolutions:[Evolution(18,'MIGHTYENA')]),
+  'MIGHTYENA': const SpeciesData(id:262, name:'그라에나', hp:70, atk:90, def:70, spAtk:60, spDef:60, spd:70, type1:PType.dark, catchRate:127, expYield:128, emoji:'🐕',
+    learnset:[LearnMove(1,'TACKLE'),LearnMove(1,'HOWL'),LearnMove(1,'SAND_ATTACK'),LearnMove(1,'BITE'),LearnMove(13,'ODOR_SLEUTH'),LearnMove(17,'ROAR'),LearnMove(22,'SWAGGER'),LearnMove(27,'SCARY_FACE'),LearnMove(32,'TAKE_DOWN'),LearnMove(37,'TAUNT'),LearnMove(42,'CRUNCH')]),
+  'LOTAD': const SpeciesData(id:270, name:'연꽃몬', hp:40, atk:30, def:30, spAtk:40, spDef:50, spd:30, type1:PType.water, type2:PType.grass, catchRate:255, expYield:74, emoji:'🌸',
+    learnset:[LearnMove(1,'ASTONISH'),LearnMove(3,'GROWL'),LearnMove(7,'ABSORB'),LearnMove(13,'NATURE_POWER'),LearnMove(21,'MIST'),LearnMove(31,'RAIN_DANCE'),LearnMove(43,'MEGA_DRAIN')],
+    evolutions:[Evolution(14,'LOMBRE')]),
+  'LOMBRE': const SpeciesData(id:271, name:'로토스', hp:60, atk:50, def:50, spAtk:60, spDef:70, spd:50, type1:PType.water, type2:PType.grass, catchRate:120, expYield:141, emoji:'🎭',
+    learnset:[LearnMove(1,'ASTONISH'),LearnMove(3,'GROWL'),LearnMove(7,'ABSORB'),LearnMove(13,'NATURE_POWER'),LearnMove(19,'FAKE_OUT'),LearnMove(25,'FURY_SWIPES'),LearnMove(31,'WATER_SPORT'),LearnMove(37,'THIEF'),LearnMove(43,'UPROAR'),LearnMove(49,'HYDRO_PUMP')]),
+  'SEEDOT': const SpeciesData(id:273, name:'도토링', hp:40, atk:40, def:50, spAtk:30, spDef:30, spd:30, type1:PType.grass, catchRate:255, expYield:74, emoji:'🌰',
+    learnset:[LearnMove(1,'BIDE'),LearnMove(3,'HARDEN'),LearnMove(7,'GROWTH'),LearnMove(13,'NATURE_POWER'),LearnMove(21,'SYNTHESIS'),LearnMove(31,'SUNNY_DAY'),LearnMove(43,'EXPLOSION')],
+    evolutions:[Evolution(14,'NUZLEAF')]),
+  'RALTS': const SpeciesData(id:280, name:'랄토스', hp:28, atk:25, def:25, spAtk:45, spDef:35, spd:40, type1:PType.psychic, catchRate:235, expYield:70, emoji:'💫',
+    learnset:[LearnMove(1,'GROWL'),LearnMove(6,'CONFUSION'),LearnMove(11,'DOUBLE_TEAM'),LearnMove(16,'TELEPORT'),LearnMove(21,'CALM_MIND'),LearnMove(26,'PSYCHIC'),LearnMove(31,'IMPRISON'),LearnMove(36,'FUTURE_SIGHT'),LearnMove(41,'HYPNOSIS'),LearnMove(46,'DREAM_EATER')],
+    evolutions:[Evolution(20,'KIRLIA')]),
+  'KIRLIA': const SpeciesData(id:281, name:'킬리아', hp:38, atk:35, def:35, spAtk:65, spDef:55, spd:50, type1:PType.psychic, catchRate:120, expYield:140, emoji:'💃',
+    learnset:[LearnMove(1,'GROWL'),LearnMove(6,'CONFUSION'),LearnMove(11,'DOUBLE_TEAM'),LearnMove(16,'TELEPORT'),LearnMove(21,'CALM_MIND'),LearnMove(26,'PSYCHIC'),LearnMove(33,'IMPRISON'),LearnMove(40,'FUTURE_SIGHT'),LearnMove(47,'HYPNOSIS'),LearnMove(54,'DREAM_EATER')],
+    evolutions:[Evolution(30,'GARDEVOIR')]),
+  'GARDEVOIR': const SpeciesData(id:282, name:'가디안', hp:68, atk:65, def:65, spAtk:125, spDef:115, spd:80, type1:PType.psychic, catchRate:45, expYield:208, emoji:'🧝',
+    learnset:[LearnMove(1,'GROWL'),LearnMove(6,'CONFUSION'),LearnMove(11,'DOUBLE_TEAM'),LearnMove(16,'TELEPORT'),LearnMove(21,'CALM_MIND'),LearnMove(26,'PSYCHIC'),LearnMove(33,'IMPRISON'),LearnMove(42,'FUTURE_SIGHT'),LearnMove(51,'HYPNOSIS'),LearnMove(60,'DREAM_EATER')]),
+  'TAILLOW': const SpeciesData(id:276, name:'테일로', hp:40, atk:55, def:30, spAtk:30, spDef:30, spd:85, type1:PType.normal, type2:PType.flying, catchRate:200, expYield:59, emoji:'🐦',
+    learnset:[LearnMove(1,'PECK'),LearnMove(1,'GROWL'),LearnMove(4,'FOCUS_ENERGY'),LearnMove(8,'QUICK_ATTACK'),LearnMove(13,'WING_ATTACK'),LearnMove(19,'DOUBLE_TEAM'),LearnMove(26,'ENDEAVOR'),LearnMove(34,'AERIAL_ACE'),LearnMove(43,'AGILITY')],
+    evolutions:[Evolution(22,'SWELLOW')]),
+  'SWELLOW': const SpeciesData(id:277, name:'스왈로', hp:60, atk:85, def:60, spAtk:50, spDef:50, spd:125, type1:PType.normal, type2:PType.flying, catchRate:45, expYield:162, emoji:'🦅',
+    learnset:[LearnMove(1,'PECK'),LearnMove(1,'GROWL'),LearnMove(4,'FOCUS_ENERGY'),LearnMove(8,'QUICK_ATTACK'),LearnMove(13,'WING_ATTACK'),LearnMove(19,'DOUBLE_TEAM'),LearnMove(28,'ENDEAVOR'),LearnMove(38,'AERIAL_ACE'),LearnMove(49,'AGILITY')]),
+  'WINGULL': const SpeciesData(id:278, name:'갈모매', hp:40, atk:30, def:30, spAtk:55, spDef:30, spd:85, type1:PType.water, type2:PType.flying, catchRate:190, expYield:64, emoji:'🕊️',
+    learnset:[LearnMove(1,'GROWL'),LearnMove(1,'WATER_GUN'),LearnMove(7,'SUPERSONIC'),LearnMove(13,'WING_ATTACK'),LearnMove(21,'MIST'),LearnMove(31,'QUICK_ATTACK'),LearnMove(43,'WATER_PULSE'),LearnMove(55,'AGILITY')],
+    evolutions:[Evolution(25,'PELIPPER')]),
+  'SHROOMISH': const SpeciesData(id:285, name:'버섯꼬', hp:60, atk:40, def:60, spAtk:40, spDef:60, spd:35, type1:PType.grass, catchRate:255, expYield:65, emoji:'🍄',
+    learnset:[LearnMove(1,'ABSORB'),LearnMove(1,'TACKLE'),LearnMove(4,'STUN_SPORE'),LearnMove(7,'LEECH_SEED'),LearnMove(10,'MEGA_DRAIN'),LearnMove(16,'HEADBUTT'),LearnMove(22,'POISON_POWDER'),LearnMove(28,'GROWTH'),LearnMove(36,'GIGA_DRAIN'),LearnMove(45,'SPORE')],
+    evolutions:[Evolution(23,'BRELOOM')]),
+  'BRELOOM': const SpeciesData(id:286, name:'버섯모', hp:60, atk:130, def:80, spAtk:60, spDef:60, spd:70, type1:PType.grass, type2:PType.fighting, catchRate:90, expYield:165, emoji:'🥊',
+    learnset:[LearnMove(1,'ABSORB'),LearnMove(1,'TACKLE'),LearnMove(4,'STUN_SPORE'),LearnMove(7,'LEECH_SEED'),LearnMove(10,'MEGA_DRAIN'),LearnMove(16,'HEADBUTT'),LearnMove(22,'POISON_POWDER'),LearnMove(23,'MACH_PUNCH'),LearnMove(28,'COUNTER'),LearnMove(36,'SKY_UPPERCUT'),LearnMove(45,'MIND_READER'),LearnMove(54,'DYNAMIC_PUNCH')]),
+  'SLAKOTH': const SpeciesData(id:287, name:'게을로', hp:60, atk:60, def:60, spAtk:35, spDef:35, spd:30, type1:PType.normal, catchRate:255, expYield:83, emoji:'🦥',
+    learnset:[LearnMove(1,'SCRATCH'),LearnMove(1,'YAWN'),LearnMove(7,'ENCORE'),LearnMove(13,'SLACK_OFF'),LearnMove(19,'FEINT_ATTACK'),LearnMove(25,'AMNESIA'),LearnMove(31,'COVET'),LearnMove(37,'COUNTER'),LearnMove(43,'FLAIL')],
+    evolutions:[Evolution(18,'VIGOROTH')]),
+  'VIGOROTH': const SpeciesData(id:288, name:'발바로', hp:80, atk:80, def:80, spAtk:55, spDef:55, spd:90, type1:PType.normal, catchRate:120, expYield:144, emoji:'🐒',
+    learnset:[LearnMove(1,'SCRATCH'),LearnMove(1,'FOCUS_ENERGY'),LearnMove(1,'ENCORE'),LearnMove(1,'UPROAR'),LearnMove(13,'FURY_SWIPES'),LearnMove(19,'ENDURE'),LearnMove(25,'SLASH'),LearnMove(31,'COUNTER'),LearnMove(37,'FOCUS_PUNCH'),LearnMove(43,'REVERSAL')],
+    evolutions:[Evolution(36,'SLAKING')]),
+  'SLAKING': const SpeciesData(id:289, name:'게을킹', hp:150, atk:160, def:100, spAtk:95, spDef:65, spd:100, type1:PType.normal, catchRate:45, expYield:210, emoji:'🦍',
+    learnset:[LearnMove(1,'SCRATCH'),LearnMove(1,'YAWN'),LearnMove(1,'ENCORE'),LearnMove(1,'SLACK_OFF'),LearnMove(13,'FEINT_ATTACK'),LearnMove(19,'AMNESIA'),LearnMove(25,'COVET'),LearnMove(31,'COUNTER'),LearnMove(36,'SWAGGER'),LearnMove(37,'FLAIL')]),
+  'MAKUHITA': const SpeciesData(id:296, name:'마크탕', hp:72, atk:60, def:30, spAtk:20, spDef:30, spd:25, type1:PType.fighting, catchRate:180, expYield:87, emoji:'🥋',
+    learnset:[LearnMove(1,'TACKLE'),LearnMove(1,'FOCUS_ENERGY'),LearnMove(4,'SAND_ATTACK'),LearnMove(10,'ARM_THRUST'),LearnMove(13,'VITAL_THROW'),LearnMove(19,'FAKE_OUT'),LearnMove(22,'WHIRLWIND'),LearnMove(28,'KNOCK_OFF'),LearnMove(31,'SMELLING_SALTS'),LearnMove(37,'BELLY_DRUM'),LearnMove(40,'ENDURE'),LearnMove(46,'SEISMIC_TOSS'),LearnMove(49,'REVERSAL'),LearnMove(55,'CROSS_CHOP')],
+    evolutions:[Evolution(24,'HARIYAMA')]),
+  'HARIYAMA': const SpeciesData(id:297, name:'하리뭉', hp:144, atk:120, def:60, spAtk:40, spDef:60, spd:50, type1:PType.fighting, catchRate:200, expYield:184, emoji:'🤼',
+    learnset:[LearnMove(1,'TACKLE'),LearnMove(1,'FOCUS_ENERGY'),LearnMove(4,'SAND_ATTACK'),LearnMove(10,'ARM_THRUST'),LearnMove(13,'VITAL_THROW'),LearnMove(19,'FAKE_OUT'),LearnMove(22,'WHIRLWIND'),LearnMove(29,'KNOCK_OFF'),LearnMove(33,'SMELLING_SALTS'),LearnMove(40,'BELLY_DRUM'),LearnMove(44,'ENDURE'),LearnMove(51,'SEISMIC_TOSS'),LearnMove(55,'REVERSAL'),LearnMove(62,'CROSS_CHOP')]),
+  'ARON': const SpeciesData(id:304, name:'코코파스', hp:50, atk:70, def:100, spAtk:40, spDef:40, spd:30, type1:PType.steel, type2:PType.rock, catchRate:180, expYield:96, emoji:'⚙️',
+    learnset:[LearnMove(1,'TACKLE'),LearnMove(1,'HARDEN'),LearnMove(4,'MUD_SLAP'),LearnMove(7,'HEADBUTT'),LearnMove(10,'METAL_CLAW'),LearnMove(13,'IRON_DEFENSE'),LearnMove(17,'ROAR'),LearnMove(21,'TAKE_DOWN'),LearnMove(25,'IRON_TAIL'),LearnMove(29,'PROTECT'),LearnMove(34,'METAL_SOUND'),LearnMove(39,'DOUBLE_EDGE')],
+    evolutions:[Evolution(32,'LAIRON')]),
+  'ELECTRIKE': const SpeciesData(id:309, name:'썬더라이', hp:40, atk:45, def:40, spAtk:65, spDef:40, spd:65, type1:PType.electric, catchRate:120, expYield:104, emoji:'⚡',
+    learnset:[LearnMove(1,'TACKLE'),LearnMove(1,'THUNDER_WAVE'),LearnMove(4,'LEER'),LearnMove(9,'HOWL'),LearnMove(12,'QUICK_ATTACK'),LearnMove(17,'SPARK'),LearnMove(20,'ODOR_SLEUTH'),LearnMove(25,'ROAR'),LearnMove(28,'BITE'),LearnMove(33,'THUNDER'),LearnMove(36,'CHARGE')],
+    evolutions:[Evolution(26,'MANECTRIC')]),
+  'MANECTRIC': const SpeciesData(id:310, name:'썬더볼트', hp:70, atk:75, def:60, spAtk:105, spDef:60, spd:105, type1:PType.electric, catchRate:45, expYield:168, emoji:'🐺⚡',
+    learnset:[LearnMove(1,'TACKLE'),LearnMove(1,'THUNDER_WAVE'),LearnMove(4,'LEER'),LearnMove(9,'HOWL'),LearnMove(12,'QUICK_ATTACK'),LearnMove(17,'SPARK'),LearnMove(20,'ODOR_SLEUTH'),LearnMove(25,'ROAR'),LearnMove(31,'BITE'),LearnMove(39,'THUNDER'),LearnMove(45,'CHARGE')]),
+  'NUMEL': const SpeciesData(id:322, name:'둔타', hp:60, atk:60, def:40, spAtk:65, spDef:45, spd:35, type1:PType.fire, type2:PType.ground, catchRate:255, expYield:88, emoji:'🐫',
+    learnset:[LearnMove(1,'GROWL'),LearnMove(1,'TACKLE'),LearnMove(11,'EMBER'),LearnMove(19,'MAGNITUDE'),LearnMove(25,'FOCUS_ENERGY'),LearnMove(29,'TAKE_DOWN'),LearnMove(31,'AMNESIA'),LearnMove(35,'EARTHQUAKE'),LearnMove(41,'FLAMETHROWER'),LearnMove(49,'DOUBLE_EDGE')],
+    evolutions:[Evolution(33,'CAMERUPT')]),
+  'CAMERUPT': const SpeciesData(id:323, name:'폭타', hp:70, atk:100, def:70, spAtk:105, spDef:75, spd:40, type1:PType.fire, type2:PType.ground, catchRate:150, expYield:175, emoji:'🌋',
+    learnset:[LearnMove(1,'GROWL'),LearnMove(1,'TACKLE'),LearnMove(11,'EMBER'),LearnMove(19,'MAGNITUDE'),LearnMove(25,'FOCUS_ENERGY'),LearnMove(29,'TAKE_DOWN'),LearnMove(31,'AMNESIA'),LearnMove(33,'ROCK_SLIDE'),LearnMove(37,'EARTHQUAKE'),LearnMove(45,'ERUPTION')]),
+  'TRAPINCH': const SpeciesData(id:328, name:'톱치', hp:45, atk:100, def:45, spAtk:45, spDef:45, spd:10, type1:PType.ground, catchRate:255, expYield:73, emoji:'🪲',
+    learnset:[LearnMove(1,'BITE'),LearnMove(1,'SAND_ATTACK'),LearnMove(9,'FAINT_ATTACK'),LearnMove(17,'SAND_TOMB'),LearnMove(25,'CRUNCH'),LearnMove(33,'DIG'),LearnMove(41,'SANDSTORM'),LearnMove(49,'HYPER_BEAM')],
+    evolutions:[Evolution(35,'VIBRAVA')]),
+  'VIBRAVA': const SpeciesData(id:329, name:'비브라바', hp:50, atk:70, def:50, spAtk:50, spDef:50, spd:70, type1:PType.ground, type2:PType.dragon, catchRate:120, expYield:126, emoji:'🪰',
+    learnset:[LearnMove(1,'BITE'),LearnMove(1,'SAND_ATTACK'),LearnMove(1,'FAINT_ATTACK'),LearnMove(1,'SAND_TOMB'),LearnMove(33,'CRUNCH'),LearnMove(35,'DRAGONBREATH'),LearnMove(41,'SCREECH'),LearnMove(49,'SANDSTORM'),LearnMove(57,'HYPER_BEAM')],
+    evolutions:[Evolution(45,'FLYGON')]),
+  'FLYGON': const SpeciesData(id:330, name:'플라이곤', hp:80, atk:100, def:80, spAtk:80, spDef:80, spd:100, type1:PType.ground, type2:PType.dragon, catchRate:45, expYield:197, emoji:'🐉',
+    learnset:[LearnMove(1,'BITE'),LearnMove(1,'SAND_ATTACK'),LearnMove(1,'FAINT_ATTACK'),LearnMove(1,'SAND_TOMB'),LearnMove(33,'CRUNCH'),LearnMove(35,'DRAGONBREATH'),LearnMove(41,'SCREECH'),LearnMove(45,'SANDSTORM'),LearnMove(53,'HYPER_BEAM')]),
+  'ABSOL': const SpeciesData(id:359, name:'앱솔', hp:65, atk:130, def:60, spAtk:75, spDef:60, spd:75, type1:PType.dark, catchRate:30, expYield:174, emoji:'🌙',
+    learnset:[LearnMove(1,'SCRATCH'),LearnMove(1,'LEER'),LearnMove(5,'TAUNT'),LearnMove(9,'QUICK_ATTACK'),LearnMove(13,'RAZOR_WIND'),LearnMove(17,'BITE'),LearnMove(21,'SWORDS_DANCE'),LearnMove(26,'DOUBLE_TEAM'),LearnMove(31,'SLASH'),LearnMove(36,'FUTURE_SIGHT'),LearnMove(41,'PERISH_SONG')]),
+  'BAGON': const SpeciesData(id:371, name:'아공이', hp:45, atk:75, def:60, spAtk:40, spDef:30, spd:50, type1:PType.dragon, catchRate:45, expYield:89, emoji:'🦕',
+    learnset:[LearnMove(1,'RAGE'),LearnMove(1,'BITE'),LearnMove(5,'LEER'),LearnMove(9,'HEADBUTT'),LearnMove(17,'FOCUS_ENERGY'),LearnMove(21,'EMBER'),LearnMove(25,'DRAGONBREATH'),LearnMove(33,'SCARY_FACE'),LearnMove(37,'CRUNCH'),LearnMove(41,'DRAGON_CLAW'),LearnMove(49,'DOUBLE_EDGE')],
+    evolutions:[Evolution(30,'SHELGON')]),
+  'SHELGON': const SpeciesData(id:372, name:'쉘곤', hp:65, atk:95, def:100, spAtk:60, spDef:50, spd:50, type1:PType.dragon, catchRate:45, expYield:144, emoji:'🛡️',
+    learnset:[LearnMove(1,'RAGE'),LearnMove(1,'BITE'),LearnMove(5,'LEER'),LearnMove(9,'HEADBUTT'),LearnMove(17,'FOCUS_ENERGY'),LearnMove(21,'EMBER'),LearnMove(25,'DRAGONBREATH'),LearnMove(30,'PROTECT'),LearnMove(38,'SCARY_FACE'),LearnMove(47,'CRUNCH'),LearnMove(56,'DRAGON_CLAW'),LearnMove(69,'DOUBLE_EDGE')],
+    evolutions:[Evolution(50,'SALAMENCE')]),
+  'SALAMENCE': const SpeciesData(id:373, name:'보만다', hp:95, atk:135, def:80, spAtk:110, spDef:80, spd:100, type1:PType.dragon, type2:PType.flying, catchRate:45, expYield:218, emoji:'🐲',
+    learnset:[LearnMove(1,'RAGE'),LearnMove(1,'BITE'),LearnMove(5,'LEER'),LearnMove(9,'HEADBUTT'),LearnMove(17,'FOCUS_ENERGY'),LearnMove(21,'EMBER'),LearnMove(25,'DRAGONBREATH'),LearnMove(30,'PROTECT'),LearnMove(38,'SCARY_FACE'),LearnMove(47,'FLY'),LearnMove(50,'CRUNCH'),LearnMove(61,'DRAGON_CLAW'),LearnMove(79,'DOUBLE_EDGE')]),
+  'BELDUM': const SpeciesData(id:374, name:'메탕', hp:40, atk:55, def:80, spAtk:35, spDef:60, spd:30, type1:PType.steel, type2:PType.psychic, catchRate:3, expYield:103, emoji:'🔩',
+    learnset:[LearnMove(1,'TAKE_DOWN')],
+    evolutions:[Evolution(20,'METANG')]),
+  'METANG': const SpeciesData(id:375, name:'메탕구', hp:60, atk:75, def:100, spAtk:55, spDef:80, spd:50, type1:PType.steel, type2:PType.psychic, catchRate:3, expYield:153, emoji:'🤖',
+    learnset:[LearnMove(1,'TAKE_DOWN'),LearnMove(20,'CONFUSION'),LearnMove(20,'METAL_CLAW'),LearnMove(26,'SCARY_FACE'),LearnMove(32,'PURSUIT'),LearnMove(38,'PSYCHIC'),LearnMove(44,'IRON_DEFENSE'),LearnMove(50,'METEOR_MASH'),LearnMove(56,'AGILITY'),LearnMove(62,'HYPER_BEAM')],
+    evolutions:[Evolution(45,'METAGROSS')]),
+  'METAGROSS': const SpeciesData(id:376, name:'메타그로스', hp:80, atk:135, def:130, spAtk:95, spDef:90, spd:70, type1:PType.steel, type2:PType.psychic, catchRate:3, expYield:210, emoji:'🦾',
+    learnset:[LearnMove(1,'TAKE_DOWN'),LearnMove(1,'CONFUSION'),LearnMove(1,'METAL_CLAW'),LearnMove(1,'SCARY_FACE'),LearnMove(26,'PURSUIT'),LearnMove(32,'PSYCHIC'),LearnMove(38,'IRON_DEFENSE'),LearnMove(44,'METEOR_MASH'),LearnMove(55,'AGILITY'),LearnMove(66,'HYPER_BEAM')]),
+
+  // --- Legendaries ---
+  'RAYQUAZA': const SpeciesData(id:384, name:'레쿠쟈', hp:105, atk:150, def:90, spAtk:150, spDef:90, spd:95, type1:PType.dragon, type2:PType.flying, catchRate:3, expYield:220, emoji:'🐉✨',
+    learnset:[LearnMove(1,'FLY'),LearnMove(5,'SCARY_FACE'),LearnMove(15,'CRUNCH'),LearnMove(20,'ANCIENT_POWER'),LearnMove(30,'DRAGON_CLAW'),LearnMove(35,'DRAGON_DANCE'),LearnMove(45,'FLY'),LearnMove(50,'REST'),LearnMove(60,'EXTREME_SPEED'),LearnMove(65,'OUTRAGE'),LearnMove(75,'HYPER_BEAM')]),
+  'GROUDON': const SpeciesData(id:383, name:'그란돈', hp:100, atk:150, def:140, spAtk:100, spDef:90, spd:90, type1:PType.ground, catchRate:3, expYield:220, emoji:'🌋✨',
+    learnset:[LearnMove(1,'MUD_SHOT'),LearnMove(5,'SCARY_FACE'),LearnMove(15,'ANCIENT_POWER'),LearnMove(20,'SLASH'),LearnMove(30,'BULK_UP'),LearnMove(35,'EARTHQUAKE'),LearnMove(45,'FIRE_BLAST'),LearnMove(50,'REST'),LearnMove(60,'FISSURE'),LearnMove(65,'SOLAR_BEAM'),LearnMove(75,'ERUPTION')]),
+  'KYOGRE': const SpeciesData(id:382, name:'가이오가', hp:100, atk:100, def:90, spAtk:150, spDef:140, spd:90, type1:PType.water, catchRate:3, expYield:220, emoji:'🌊✨',
+    learnset:[LearnMove(1,'WATER_PULSE'),LearnMove(5,'SCARY_FACE'),LearnMove(15,'ANCIENT_POWER'),LearnMove(20,'BODY_SLAM'),LearnMove(30,'CALM_MIND'),LearnMove(35,'ICE_BEAM'),LearnMove(45,'HYDRO_PUMP'),LearnMove(50,'REST'),LearnMove(60,'SHEER_COLD'),LearnMove(65,'DOUBLE_EDGE'),LearnMove(75,'WATER_SPOUT')]),
+
+  // --- Gym leader / key trainer pokemon ---
+  'GEODUDE': const SpeciesData(id:74, name:'꼬마돌', hp:40, atk:80, def:100, spAtk:30, spDef:30, spd:20, type1:PType.rock, type2:PType.ground, catchRate:255, expYield:73, emoji:'🪨',
+    learnset:[LearnMove(1,'TACKLE'),LearnMove(1,'DEFENSE_CURL'),LearnMove(6,'MUD_SPORT'),LearnMove(11,'ROCK_THROW'),LearnMove(16,'MAGNITUDE'),LearnMove(21,'SELFDESTRUCT'),LearnMove(26,'ROLLOUT'),LearnMove(31,'ROCK_BLAST'),LearnMove(36,'EARTHQUAKE'),LearnMove(41,'EXPLOSION'),LearnMove(46,'DOUBLE_EDGE')],
+    evolutions:[Evolution(25,'GRAVELER')]),
+  'NOSEPASS': const SpeciesData(id:299, name:'코코파스', hp:30, atk:45, def:135, spAtk:45, spDef:90, spd:30, type1:PType.rock, catchRate:255, expYield:108, emoji:'🗿',
+    learnset:[LearnMove(1,'TACKLE'),LearnMove(7,'HARDEN'),LearnMove(13,'ROCK_THROW'),LearnMove(16,'BLOCK'),LearnMove(22,'THUNDER_WAVE'),LearnMove(28,'ROCK_SLIDE'),LearnMove(31,'SANDSTORM'),LearnMove(37,'REST'),LearnMove(43,'ZAP_CANNON')]),
+  'TENTACOOL': const SpeciesData(id:72, name:'왕눈해', hp:40, atk:40, def:35, spAtk:50, spDef:100, spd:70, type1:PType.water, type2:PType.poison, catchRate:190, expYield:105, emoji:'🪼',
+    learnset:[LearnMove(1,'POISON_STING'),LearnMove(6,'SUPERSONIC'),LearnMove(12,'CONSTRICT'),LearnMove(19,'ACID'),LearnMove(25,'TOXIC_SPIKES'),LearnMove(30,'BUBBLE_BEAM'),LearnMove(36,'WRAP'),LearnMove(43,'BARRIER'),LearnMove(49,'WATER_PULSE'),LearnMove(55,'HYDRO_PUMP')],
+    evolutions:[Evolution(30,'TENTACRUEL')]),
+  'MAGIKARP': const SpeciesData(id:129, name:'잉어킹', hp:20, atk:10, def:55, spAtk:15, spDef:20, spd:80, type1:PType.water, catchRate:255, expYield:20, emoji:'🐠',
+    learnset:[LearnMove(1,'SPLASH'),LearnMove(15,'TACKLE'),LearnMove(30,'FLAIL')],
+    evolutions:[Evolution(20,'GYARADOS')]),
+  'GYARADOS': const SpeciesData(id:130, name:'갸라도스', hp:95, atk:125, def:79, spAtk:60, spDef:100, spd:81, type1:PType.water, type2:PType.flying, catchRate:45, expYield:214, emoji:'🐉💧',
+    learnset:[LearnMove(1,'THRASH'),LearnMove(20,'BITE'),LearnMove(25,'DRAGON_RAGE'),LearnMove(30,'LEER'),LearnMove(35,'TWISTER'),LearnMove(40,'HYDRO_PUMP'),LearnMove(45,'RAIN_DANCE'),LearnMove(50,'DRAGON_DANCE'),LearnMove(55,'HYPER_BEAM')]),
+  'ZUBAT': const SpeciesData(id:41, name:'주뱃', hp:40, atk:45, def:35, spAtk:30, spDef:40, spd:55, type1:PType.poison, type2:PType.flying, catchRate:255, expYield:54, emoji:'🦇',
+    learnset:[LearnMove(1,'LEECH_LIFE'),LearnMove(6,'SUPERSONIC'),LearnMove(11,'ASTONISH'),LearnMove(16,'BITE'),LearnMove(21,'WING_ATTACK'),LearnMove(26,'CONFUSE_RAY'),LearnMove(31,'AIR_CUTTER'),LearnMove(36,'MEAN_LOOK'),LearnMove(41,'POISON_FANG'),LearnMove(46,'HAZE')],
+    evolutions:[Evolution(22,'GOLBAT')]),
+  'GOLBAT': const SpeciesData(id:42, name:'골뱃', hp:75, atk:80, def:70, spAtk:65, spDef:75, spd:90, type1:PType.poison, type2:PType.flying, catchRate:90, expYield:171, emoji:'🦇💜',
+    learnset:[LearnMove(1,'LEECH_LIFE'),LearnMove(6,'SUPERSONIC'),LearnMove(11,'ASTONISH'),LearnMove(16,'BITE'),LearnMove(21,'WING_ATTACK'),LearnMove(28,'CONFUSE_RAY'),LearnMove(35,'AIR_CUTTER'),LearnMove(42,'MEAN_LOOK'),LearnMove(49,'POISON_FANG'),LearnMove(56,'HAZE')]),
+  'ABRA': const SpeciesData(id:63, name:'캐이시', hp:25, atk:20, def:15, spAtk:105, spDef:55, spd:90, type1:PType.psychic, catchRate:200, expYield:73, emoji:'🧠',
+    learnset:[LearnMove(1,'TELEPORT')],
+    evolutions:[Evolution(16,'KADABRA')]),
+  'KADABRA': const SpeciesData(id:64, name:'윤겔라', hp:40, atk:35, def:30, spAtk:120, spDef:70, spd:105, type1:PType.psychic, catchRate:100, expYield:145, emoji:'🥄',
+    learnset:[LearnMove(1,'TELEPORT'),LearnMove(1,'KINESIS'),LearnMove(1,'CONFUSION'),LearnMove(16,'CONFUSION'),LearnMove(18,'DISABLE'),LearnMove(21,'PSYBEAM'),LearnMove(23,'REFLECT'),LearnMove(25,'RECOVER'),LearnMove(30,'FUTURE_SIGHT'),LearnMove(33,'ROLE_PLAY'),LearnMove(36,'PSYCHIC'),LearnMove(43,'TRICK')]),
+  'MACHOP': const SpeciesData(id:66, name:'알통몬', hp:70, atk:80, def:50, spAtk:35, spDef:35, spd:35, type1:PType.fighting, catchRate:180, expYield:88, emoji:'💪',
+    learnset:[LearnMove(1,'LOW_KICK'),LearnMove(1,'LEER'),LearnMove(7,'FOCUS_ENERGY'),LearnMove(13,'KARATE_CHOP'),LearnMove(19,'SEISMIC_TOSS'),LearnMove(22,'FORESIGHT'),LearnMove(25,'REVENGE'),LearnMove(31,'VITAL_THROW'),LearnMove(37,'SUBMISSION'),LearnMove(40,'CROSS_CHOP'),LearnMove(43,'SCARY_FACE'),LearnMove(49,'DYNAMIC_PUNCH')],
+    evolutions:[Evolution(28,'MACHOKE')]),
+  'WAILMER': const SpeciesData(id:320, name:'고래왕자', hp:130, atk:70, def:35, spAtk:70, spDef:35, spd:60, type1:PType.water, catchRate:125, expYield:137, emoji:'🐋',
+    learnset:[LearnMove(1,'SPLASH'),LearnMove(5,'GROWL'),LearnMove(10,'WATER_GUN'),LearnMove(14,'ROLLOUT'),LearnMove(19,'WHIRLPOOL'),LearnMove(23,'ASTONISH'),LearnMove(28,'WATER_PULSE'),LearnMove(32,'MIST'),LearnMove(37,'REST'),LearnMove(41,'WATER_SPOUT'),LearnMove(46,'AMNESIA'),LearnMove(50,'HYDRO_PUMP')],
+    evolutions:[Evolution(40,'WAILORD')]),
+};
